@@ -42,7 +42,7 @@ html {
 
 body {
   font-family: 'DM Sans', system-ui, sans-serif;
-  background-color: #0D0D0D;
+  background-color: #171C1E;
   color: #F0EBE0;
   -webkit-font-smoothing: antialiased;
 }
@@ -92,21 +92,19 @@ body {
 
 /* Subtle blurred grid background for better readability */
 .bg-app {
-  background-color: #101416; /* slightly lighter than pure black */
+  background-color: #171C1E;
   position: relative;
   isolation: isolate;
 }
 .bg-app::before {
   content: "";
   position: fixed;
-  inset: 0;
-  /* soft grid made with two low-contrast linear gradients */
-  background-image:
-    linear-gradient(rgba(240,235,224,0.075) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(240,235,224,0.065) 1px, transparent 1px);
-  background-size: 44px 44px, 44px 44px;
-  opacity: 0.9;
-  filter: blur(1.2px) saturate(0.95);
+  inset: -35%;
+  background-image: url("data:image/svg+xml,%3Csvg width='420' height='180' viewBox='0 0 420 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cstyle%3Etext%7Bfont-family:Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:4px;fill:rgba(240,235,224,0.16)%7D%3C/style%3E%3Ctext x='0' y='32'%3EHGH%3C/text%3E%3Ctext x='92' y='32'%3Ehhungthebest%3C/text%3E%3Ctext x='280' y='32'%3EHGH%3C/text%3E%3Ctext x='34' y='104'%3Ehhungthebest%3C/text%3E%3Ctext x='242' y='104'%3EHGH%3C/text%3E%3Ctext x='314' y='104'%3Ehhungthebest%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 420px 180px;
+  opacity: 0.22;
+  transform: rotate(-10deg);
   pointer-events: none;
   z-index: 0;
 }
@@ -115,9 +113,10 @@ body {
   content: "";
   position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,0.025), transparent 46%), rgba(0,0,0,0.14);
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.035), transparent 48%), rgba(0,0,0,0.08);
   mix-blend-mode: overlay;
   z-index: 0;
 }
-.bg-app > :not(nav) { position: relative; z-index: 1; }
+.bg-app > :not(nav):not(.cv-preview-modal) { position: relative; z-index: 1; }
 .bg-app > nav { position: fixed; z-index: 50; }
+.bg-app > .cv-preview-modal { position: fixed; z-index: 80; }
