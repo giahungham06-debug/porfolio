@@ -130,13 +130,13 @@ export default function App() {
   const contact = useInView()
 
   return (
-    <div className="min-h-screen bg-[#0D0D0D] text-[#F0EBE0] overflow-x-hidden">
+    <div className="min-h-screen bg-app text-[#F0EBE0] overflow-x-hidden">
 
       {/* ── NAV ── */}
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#0D0D0D]/90 backdrop-blur-md border-b border-[rgba(240,235,224,0.08)]' : ''}`}>
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <a href="#" className="font-display text-lg font-bold tracking-tight">
-            NMC<span className="text-[#E8321A]">.</span>
+            HGH<span className="text-[#E8321A]">.</span>
           </a>
           {/* Desktop nav */}
           <div className="hidden md:flex items-center gap-8">
