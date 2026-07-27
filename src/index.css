@@ -92,30 +92,32 @@ body {
 
 /* Subtle blurred grid background for better readability */
 .bg-app {
-  background-color: #0F1416; /* slightly lighter than pure black */
+  background-color: #101416; /* slightly lighter than pure black */
   position: relative;
+  isolation: isolate;
 }
 .bg-app::before {
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
   /* soft grid made with two low-contrast linear gradients */
   background-image:
-    linear-gradient(rgba(240,235,224,0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(240,235,224,0.02) 1px, transparent 1px);
-  background-size: 48px 48px, 48px 48px;
-  opacity: 0.7;
-  filter: blur(6px) saturate(0.95);
+    linear-gradient(rgba(240,235,224,0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(240,235,224,0.065) 1px, transparent 1px);
+  background-size: 44px 44px, 44px 44px;
+  opacity: 0.9;
+  filter: blur(1.2px) saturate(0.95);
   pointer-events: none;
   z-index: 0;
 }
 .bg-app::after {
   /* subtle vignette and noise to break strict grid feel */
   content: "";
-  position: absolute;
+  position: fixed;
   inset: 0;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,0.02), transparent 40%), rgba(0,0,0,0.25);
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.025), transparent 46%), rgba(0,0,0,0.14);
   mix-blend-mode: overlay;
   z-index: 0;
 }
-.bg-app > * { position: relative; z-index: 1; }
+.bg-app > :not(nav) { position: relative; z-index: 1; }
+.bg-app > nav { position: fixed; z-index: 50; }

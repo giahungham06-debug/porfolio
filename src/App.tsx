@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useRef, type MouseEvent } from 'react'
 
 const NAV_LINKS = [
   { label: 'Về tôi', href: '#about' },
@@ -95,7 +95,7 @@ function useInView(threshold = 0.15) {
   useEffect(() => {
     const el = ref.current
     if (!el) return
-    const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setInView(true) }, { threshold })
+    const obs = new IntersectionObserver(([e]) => setInView(e.isIntersecting), { threshold })
     obs.observe(el)
     return () => obs.disconnect()
   }, [threshold])
@@ -129,13 +129,32 @@ export default function App() {
   const experience = useInView()
   const contact = useInView()
 
+  function handleNavClick(event: MouseEvent<HTMLAnchorElement>, href: string) {
+    event.preventDefault()
+    setMenuOpen(false)
+
+    if (href === '#') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+      window.history.pushState(null, '', window.location.pathname)
+      return
+    }
+
+    const target = document.querySelector<HTMLElement>(href)
+    if (!target) return
+
+    const headerOffset = 72
+    const top = target.getBoundingClientRect().top + window.scrollY - headerOffset
+    window.scrollTo({ top, behavior: 'smooth' })
+    window.history.pushState(null, '', href)
+  }
+
   return (
     <div className="min-h-screen bg-app text-[#F0EBE0] overflow-x-hidden">
 
       {/* ── NAV ── */}
       <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-[#0D0D0D]/90 backdrop-blur-md border-b border-[rgba(240,235,224,0.08)]' : ''}`}>
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#" className="font-display text-lg font-bold tracking-tight">
+          <a href="#" onClick={(event) => handleNavClick(event, '#')} className="font-display text-lg font-bold tracking-tight">
             HGH<span className="text-[#E8321A]">.</span>
           </a>
           {/* Desktop nav */}
@@ -144,6 +163,7 @@ export default function App() {
               <a
                 key={l.href}
                 href={l.href}
+                onClick={(event) => handleNavClick(event, l.href)}
                 className="text-sm font-sans text-[#8A8A7A] hover:text-[#F0EBE0] transition-colors duration-200"
               >
                 {l.label}
@@ -151,6 +171,7 @@ export default function App() {
             ))}
             <a
               href="#contact"
+              onClick={(event) => handleNavClick(event, '#contact')}
               className="ml-2 px-4 py-1.5 border border-[#E8321A] text-[#E8321A] text-sm font-sans font-medium hover:bg-[#E8321A] hover:text-[#F0EBE0] transition-all duration-200"
             >
               Tải CV
@@ -174,7 +195,7 @@ export default function App() {
               <a
                 key={l.href}
                 href={l.href}
-                onClick={() => setMenuOpen(false)}
+                onClick={(event) => handleNavClick(event, l.href)}
                 className="text-sm font-sans text-[#8A8A7A] hover:text-[#F0EBE0] transition-colors"
               >
                 {l.label}

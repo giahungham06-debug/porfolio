@@ -5,6 +5,7 @@ const revealItems = document.querySelectorAll(".reveal");
 
 function updateTopButton() {
   if (!topButton) return;
+
   topButton.classList.toggle("is-visible", window.scrollY > 420);
 }
 
