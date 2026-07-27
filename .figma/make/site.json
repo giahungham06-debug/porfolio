@@ -1,0 +1,10 @@
+{
+  "description": "Showcase your media industry skills and experience with a professional portfolio designed to enhance job applications and career opportunities.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
