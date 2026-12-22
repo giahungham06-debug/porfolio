@@ -145,19 +145,6 @@ const PROJECTS: Project[] = [
     alt: 'Ảnh minh họa MMD Holdings IELTS Arena',
     color: '#24343A',
   },
-  {
-    id: 6,
-    title: 'Sản phẩm chuyên ngành',
-    category: 'Film / University Projects',
-    year: 'Đang cập nhật',
-    role: 'Quay phim & sản xuất nội dung',
-    desc: 'Các sản phẩm quay phim đã thực hiện trong các môn chuyên ngành tại trường đại học.',
-    scale: 'Dự kiến khoảng 5 phim, sẽ gắn link Drive sau khi tổng hợp.',
-    tags: ['Film', 'University', 'Production'],
-    img: '/assets/mmd-ielts-arena.jpg',
-    alt: 'Ảnh minh họa sản phẩm quay phim chuyên ngành',
-    color: '#1F2E2A',
-  },
 ]
 
 const SKILLS = [
@@ -460,7 +447,7 @@ export default function App() {
                 <SectionLabel>Dự án nổi bật</SectionLabel>
                 <h2 className="font-display text-4xl lg:text-5xl font-bold mt-4">Featured Projects</h2>
               </div>
-              <span className="hidden lg:block font-sans text-[#8A8A7A] text-sm">7 projects</span>
+              <span className="hidden lg:block font-sans text-[#8A8A7A] text-sm">{PROJECTS.length} projects</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
