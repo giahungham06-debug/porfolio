@@ -494,24 +494,24 @@ export default function App() {
       <section id="certificates" className="border-t border-[rgba(240,235,224,0.08)]">
         <div className="max-w-6xl mx-auto px-6 py-[72px] lg:py-24">
           <div ref={certificates.ref} className={`transition-all duration-700 ${certificates.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
-            <div className="relative min-h-[760px] lg:min-h-[620px] flex items-center justify-center">
+            <div className="relative flex flex-col items-stretch gap-5 lg:block lg:min-h-[620px]">
               <div className="absolute inset-0 opacity-[0.08] pointer-events-none"
                 style={{ backgroundImage: 'radial-gradient(circle at center, #F0EBE0 1px, transparent 1px)', backgroundSize: '28px 28px' }} />
 
-              <div className="relative z-20 w-44 h-44 sm:w-48 sm:h-48 rounded-full border border-[rgba(232,50,26,0.45)] bg-[#101416]/95 flex flex-col items-center justify-center text-center px-5 shadow-2xl">
+              <div className="relative z-20 self-center w-44 h-44 sm:w-48 sm:h-48 rounded-full border border-[rgba(232,50,26,0.45)] bg-[#101416]/95 flex flex-col items-center justify-center text-center px-5 shadow-2xl lg:absolute lg:left-1/2 lg:top-1/2 lg:-translate-x-1/2 lg:-translate-y-1/2">
                 <SectionLabel>Chứng chỉ</SectionLabel>
                 <h2 className="font-display text-2xl font-bold mt-4 leading-tight">
                   Certifications
                 </h2>
               </div>
 
-              <div className="absolute inset-0 pointer-events-none">
+              <div className="relative w-full space-y-5 pointer-events-none lg:absolute lg:inset-0 lg:space-y-0">
                 {CERTIFICATES.map((certificate, index) => (
                   <button
                     key={certificate.title}
                     type="button"
                     onClick={() => setSelectedCertificate(certificate)}
-                    className={`group pointer-events-auto absolute w-full sm:w-[240px] p-4 border border-[rgba(232,50,26,0.38)] bg-[rgba(232,50,26,0.06)] text-left hover:bg-[rgba(232,50,26,0.10)] hover:border-[#E8321A] focus:outline-none focus:border-[#E8321A] transition-all duration-200 ${index === 0 ? 'left-0 top-0 lg:left-16 lg:top-6' : index === 1 ? 'right-0 top-[230px] lg:right-16 lg:top-6' : 'left-0 top-[490px] sm:left-1/2 sm:-translate-x-1/2 lg:top-[450px]'}`}
+                    className={`group pointer-events-auto block w-full p-4 border border-[rgba(232,50,26,0.38)] bg-[rgba(232,50,26,0.06)] text-left hover:bg-[rgba(232,50,26,0.10)] hover:border-[#E8321A] focus:outline-none focus:border-[#E8321A] transition-all duration-200 lg:absolute lg:w-[240px] ${index === 0 ? 'lg:left-16 lg:top-6' : index === 1 ? 'lg:right-16 lg:top-6' : 'lg:left-1/2 lg:top-[450px] lg:-translate-x-1/2'}`}
                   >
                     <div className="font-display text-3xl font-bold text-[#F0EBE0]/20 group-hover:text-[#E8321A] transition-colors duration-200 mb-4">
                       {String(index + 1).padStart(2, '0')}
@@ -544,12 +544,12 @@ export default function App() {
             <h2 className="font-display text-4xl lg:text-5xl font-bold mt-4 mb-10">My skills</h2>
             <div className="border-y border-[rgba(240,235,224,0.10)]">
               {SKILLS.map(g => (
-                <div key={g.group} className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-5 py-6 border-b border-[rgba(240,235,224,0.10)] last:border-b-0">
+                <div key={g.group} className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-4 py-4 border-b border-[rgba(240,235,224,0.10)] last:border-b-0">
                   <div>
                     <div className="text-[10px] font-sans tracking-[0.15em] uppercase text-[#E8321A] mb-2">Nhóm kỹ năng</div>
                     <h3 className="font-display text-2xl font-bold text-[#F0EBE0]">{g.group}</h3>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {g.items.map(item => {
                       const isFeaturedTool = g.group === 'Tools' && ((item.shortName ?? item.name) === 'AI Tools' || item.name === 'CapCut')
 
@@ -558,23 +558,23 @@ export default function App() {
                           key={item.name}
                           type="button"
                           onClick={() => item.details && setSelectedSkill(item)}
-                          className={`group border text-left transition-colors duration-200 flex flex-col ${isFeaturedTool ? 'min-h-[150px] p-4' : 'min-h-[116px] p-4'} ${item.details ? 'cursor-pointer border-[rgba(232,50,26,0.42)] bg-[rgba(232,50,26,0.06)] hover:bg-[rgba(232,50,26,0.10)] hover:border-[#E8321A] focus:outline-none focus:border-[#E8321A]' : 'cursor-default border-[rgba(240,235,224,0.10)] hover:border-[rgba(240,235,224,0.22)]'}`}
+                          className={`group border text-left transition-colors duration-200 flex flex-col ${isFeaturedTool ? 'min-h-[96px] p-2 sm:min-h-[128px] sm:p-3' : 'min-h-[72px] p-2 sm:min-h-[96px] sm:p-3'} ${item.details ? 'cursor-pointer border-[rgba(232,50,26,0.42)] bg-[rgba(232,50,26,0.06)] hover:bg-[rgba(232,50,26,0.10)] hover:border-[#E8321A] focus:outline-none focus:border-[#E8321A]' : 'cursor-default border-[rgba(240,235,224,0.10)] hover:border-[rgba(240,235,224,0.22)]'}`}
                         >
-                          <div className={`grid items-start gap-3 mb-3 ${isFeaturedTool ? 'grid-cols-[minmax(0,1fr)_64px]' : 'grid-cols-[minmax(0,1fr)_48px]'}`}>
+                          <div className={`grid items-start gap-3 mb-1 sm:mb-2 ${isFeaturedTool ? 'grid-cols-[minmax(0,1fr)_64px]' : 'grid-cols-[minmax(0,1fr)_48px]'}`}>
                             <div className="min-w-0">
                               <span className={`block font-sans text-[#F0EBE0] ${isFeaturedTool ? 'text-base font-medium' : 'text-sm'}`}>{item.shortName ?? item.name}</span>
-                              <p className={`font-sans text-xs text-[#8A8A7A] leading-relaxed mt-1 ${item.helper ? '' : 'invisible'}`}>
+                              <p className={`font-sans text-xs text-[#8A8A7A] leading-relaxed mt-1 ${item.helper ? '' : 'hidden sm:block invisible'}`}>
                                 {item.helper ?? 'Placeholder'}
                               </p>
                             </div>
-                            <span className={`font-sans tracking-[0.12em] uppercase text-[#8A8A7A] group-hover:text-[#E8321A] transition-colors duration-200 text-right ${isFeaturedTool ? 'text-xs' : 'text-[10px]'}`}>
+                            <span className={`font-sans tracking-[0.12em] uppercase text-[#8A8A7A] group-hover:text-[#E8321A] transition-colors duration-200 text-right ${isFeaturedTool ? 'text-sm' : 'text-xs'}`}>
                               {item.level}%
                             </span>
                           </div>
                           <div className="h-px bg-[rgba(240,235,224,0.12)]">
                             <div className="h-px bg-[#E8321A] transition-all duration-500" style={{ width: `${item.level}%` }} />
                           </div>
-                          <div className={`font-sans text-[10px] tracking-[0.14em] uppercase transition-colors duration-200 mt-auto pt-4 ${item.details ? 'text-[#8A8A7A] group-hover:text-[#E8321A]' : 'invisible'}`}>
+                          <div className={`font-sans text-[10px] tracking-[0.14em] uppercase transition-colors duration-200 mt-auto pt-1 sm:pt-2 ${item.details ? 'text-[#8A8A7A] group-hover:text-[#E8321A]' : 'hidden sm:block invisible'}`}>
                             Mở chi tiết →
                           </div>
                         </button>
