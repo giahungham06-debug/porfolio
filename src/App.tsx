@@ -571,8 +571,8 @@ export default function App() {
                               {item.level}%
                             </span>
                           </div>
-                          <div className="h-px bg-[rgba(240,235,224,0.12)]">
-                            <div className="h-px bg-[#E8321A] transition-all duration-500" style={{ width: `${item.level}%` }} />
+                          <div className="h-[2px] bg-[rgba(240,235,224,0.12)] sm:h-px">
+                            <div className="h-[2px] bg-[#E8321A] transition-all duration-500 sm:h-px" style={{ width: `${item.level}%` }} />
                           </div>
                           <div className={`font-sans text-[10px] tracking-[0.14em] uppercase transition-colors duration-200 mt-auto pt-1 sm:pt-2 ${item.details ? 'text-[#8A8A7A] group-hover:text-[#E8321A]' : 'hidden sm:block invisible'}`}>
                             Mở chi tiết →
