@@ -538,16 +538,15 @@ export default function App() {
 
       {/* ── SKILLS ── */}
       <section id="skills" className="border-t border-[rgba(240,235,224,0.08)]">
-        <div className="max-w-6xl mx-auto px-6 py-[72px] lg:py-24">
+        <div className="max-w-6xl mx-auto px-6 py-14 lg:py-24">
           <div ref={skills.ref} className={`transition-all duration-700 ${skills.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <SectionLabel>Kỹ năng</SectionLabel>
-            <h2 className="font-display text-4xl lg:text-5xl font-bold mt-4 mb-10">My skills</h2>
+            <h2 className="font-display text-4xl lg:text-5xl font-bold mt-4 mb-6">My skills</h2>
             <div className="border-y border-[rgba(240,235,224,0.10)]">
               {SKILLS.map(g => (
-                <div key={g.group} className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-4 py-4 border-b border-[rgba(240,235,224,0.10)] last:border-b-0">
+                <div key={g.group} className="grid grid-cols-1 lg:grid-cols-[220px_1fr] gap-3 py-3 border-b border-[rgba(240,235,224,0.10)] last:border-b-0">
                   <div>
-                    <div className="text-[10px] font-sans tracking-[0.15em] uppercase text-[#E8321A] mb-2">Nhóm kỹ năng</div>
-                    <h3 className="font-display text-2xl font-bold text-[#F0EBE0]">{g.group}</h3>
+                    <h3 className="font-display text-xl font-bold text-[#F0EBE0]">{g.group}</h3>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {g.items.map(item => {
@@ -558,18 +557,15 @@ export default function App() {
                           key={item.name}
                           type="button"
                           onClick={() => item.details && setSelectedSkill(item)}
-                          className={`group border text-left transition-colors duration-200 flex flex-col ${isFeaturedTool ? 'min-h-[96px] p-2 sm:min-h-[128px] sm:p-3' : 'min-h-[72px] p-2 sm:min-h-[96px] sm:p-3'} ${item.details ? 'cursor-pointer border-[rgba(232,50,26,0.42)] bg-[rgba(232,50,26,0.06)] hover:bg-[rgba(232,50,26,0.10)] hover:border-[#E8321A] focus:outline-none focus:border-[#E8321A]' : 'cursor-default border-[rgba(240,235,224,0.10)] hover:border-[rgba(240,235,224,0.22)]'}`}
+                          className={`group border text-left transition-colors duration-200 flex flex-col ${isFeaturedTool ? 'min-h-[88px] p-2 sm:min-h-[128px] sm:p-3' : 'min-h-[64px] p-2 sm:min-h-[96px] sm:p-3'} ${item.details ? 'cursor-pointer border-[rgba(232,50,26,0.42)] bg-[rgba(232,50,26,0.06)] hover:bg-[rgba(232,50,26,0.10)] hover:border-[#E8321A] focus:outline-none focus:border-[#E8321A]' : 'cursor-default border-[rgba(240,235,224,0.10)] hover:border-[rgba(240,235,224,0.22)]'}`}
                         >
-                          <div className={`grid items-start gap-3 mb-1 sm:mb-2 ${isFeaturedTool ? 'grid-cols-[minmax(0,1fr)_64px]' : 'grid-cols-[minmax(0,1fr)_48px]'}`}>
+                          <div className="mb-1 sm:mb-2">
                             <div className="min-w-0">
                               <span className={`block font-sans text-[#F0EBE0] ${isFeaturedTool ? 'text-base font-medium' : 'text-sm'}`}>{item.shortName ?? item.name}</span>
                               <p className={`font-sans text-xs text-[#8A8A7A] leading-relaxed mt-1 ${item.helper ? '' : 'hidden sm:block invisible'}`}>
                                 {item.helper ?? 'Placeholder'}
                               </p>
                             </div>
-                            <span className={`font-sans tracking-[0.12em] uppercase text-[#8A8A7A] group-hover:text-[#E8321A] transition-colors duration-200 text-right ${isFeaturedTool ? 'text-sm' : 'text-xs'}`}>
-                              {item.level}%
-                            </span>
                           </div>
                           <div className="h-[2px] bg-[rgba(240,235,224,0.12)] sm:h-px">
                             <div className="h-[2px] bg-[#E8321A] transition-all duration-500 sm:h-px" style={{ width: `${item.level}%` }} />
@@ -590,17 +586,17 @@ export default function App() {
 
       {/* ── HOBBIES ── */}
       <section id="hobbies" className="border-t border-[rgba(240,235,224,0.08)]">
-        <div className="max-w-6xl mx-auto px-6 py-24 lg:py-32">
-          <div ref={hobbies.ref} className={`grid grid-cols-1 lg:grid-cols-12 gap-12 transition-all duration-700 ${hobbies.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+        <div className="max-w-6xl mx-auto px-6 py-14 lg:py-32">
+          <div ref={hobbies.ref} className={`grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 transition-all duration-700 ${hobbies.inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
             <div className="lg:col-span-4">
               <SectionLabel>Sở thích</SectionLabel>
-              <h2 className="font-display text-4xl lg:text-5xl font-bold mt-4 mb-10 leading-tight">Interests</h2>
-              <div className="space-y-3">
+              <h2 className="font-display text-4xl lg:text-5xl font-bold mt-4 mb-6 leading-tight">Interests</h2>
+              <div className="flex flex-wrap gap-2">
                 {HOBBIES.map(hobby => (
-                  <div key={hobby.name} className="border-b border-[rgba(240,235,224,0.10)] pb-3 last:border-b-0">
-                    <h3 className="font-sans text-base font-semibold tracking-wide" style={{ color: hobby.color }}>{hobby.name}</h3>
+                  <div key={hobby.name} className="border border-[rgba(240,235,224,0.12)] px-3 py-2">
+                    <h3 className="font-sans text-sm font-semibold tracking-wide" style={{ color: hobby.color }}>{hobby.name}</h3>
                     {hobby.detail && (
-                      <p className="font-sans text-sm text-[#8A8A7A] mt-1">{hobby.detail}</p>
+                      <p className="font-sans text-xs text-[#8A8A7A] mt-1">{hobby.detail}</p>
                     )}
                   </div>
                 ))}
@@ -608,13 +604,13 @@ export default function App() {
             </div>
 
             <div className="lg:col-span-8">
-              <div className="relative min-h-[520px] sm:min-h-[620px]">
+              <div className="relative min-h-[480px] sm:min-h-[620px]">
                 {HOBBIES.map((hobby, index) => (
                   <button
                     type="button"
                     key={hobby.name}
                     onClick={() => setSelectedHobbyImage(hobby)}
-                    className={`group absolute overflow-hidden border-2 bg-[#0D0D0D] shadow-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E8321A] transition-all duration-300 hover:z-30 hover:-translate-y-1 ${index === 0 ? 'left-0 top-6 z-[2] w-[48%] sm:w-[45%] aspect-[4/3]' : index === 1 ? 'right-2 sm:right-4 top-0 z-[3] w-[34%] sm:w-[30%] aspect-[3/4]' : index === 2 ? 'left-[36%] sm:left-[38%] top-[118px] sm:top-[130px] z-[4] w-[32%] sm:w-[28%] aspect-square' : index === 3 ? 'right-0 top-[220px] sm:top-[250px] z-[5] w-[42%] sm:w-[38%] aspect-[4/3]' : index === 4 ? 'left-4 sm:left-8 top-[290px] sm:top-[330px] z-[4] w-[34%] sm:w-[30%] aspect-[3/4]' : index === 5 ? 'left-[22%] sm:left-[28%] top-[350px] sm:top-[382px] z-[12] w-[54%] sm:w-[48%] aspect-[16/10]' : 'right-0 sm:right-4 top-[500px] sm:top-[535px] z-[1] w-[28%] sm:w-[24%] aspect-square'}`}
+                    className={`group absolute overflow-hidden border-2 bg-[#0D0D0D] shadow-2xl cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#E8321A] transition-all duration-300 hover:z-30 hover:-translate-y-1 ${index === 0 ? 'left-0 top-4 z-[2] w-[48%] aspect-[4/3] sm:top-6 sm:w-[45%]' : index === 1 ? 'right-2 top-0 z-[3] w-[34%] aspect-[3/4] sm:right-4 sm:w-[30%]' : index === 2 ? 'left-[36%] top-[100px] z-[4] w-[32%] aspect-square sm:left-[38%] sm:top-[130px] sm:w-[28%]' : index === 3 ? 'right-0 top-[185px] z-[5] w-[42%] aspect-[4/3] sm:top-[250px] sm:w-[38%]' : index === 4 ? 'left-4 top-[235px] z-[4] w-[34%] aspect-[3/4] sm:left-8 sm:top-[330px] sm:w-[30%]' : index === 5 ? 'left-[22%] top-[295px] z-[12] w-[54%] aspect-[16/10] sm:left-[28%] sm:top-[382px] sm:w-[48%]' : 'right-0 top-[380px] z-[1] w-[28%] aspect-square sm:right-4 sm:top-[535px] sm:w-[24%]'}`}
                     style={{ borderColor: `${hobby.color}CC` }}
                   >
                     <img
