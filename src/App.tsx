@@ -11,7 +11,6 @@ const NAV_LINKS = [
 
 const CV_URL = '/hoang-gia-hung-cv.pdf'
 const THANH_NIEN_PROPOSAL_URL = '/proposal-thanh-nien.pdf'
-const DAI_NAM_IMAGE_URL = 'https://porfolio1-nine.vercel.app/assets/award-dai-nam.jpg'
 
 type Project = {
   id: number
@@ -192,10 +191,11 @@ const SKILLS = [
     items: [
       { name: 'Adobe Premiere Pro' },
       { name: 'Canva' },
-      {
-        name: 'AI Tools',
-        details: ['ChatGPT', 'Claude', 'Gemini', 'Visual Code'],
-      },
+      { name: 'ChatGPT' },
+      { name: 'Claude' },
+      { name: 'Gemini' },
+      { name: 'Visual Studio Code' },
+      { name: 'Antigravity' },
       { name: 'CapCut' },
     ],
   },
@@ -267,7 +267,6 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false)
   const [cvPreviewOpen, setCvPreviewOpen] = useState(false)
   const [proposalPreviewOpen, setProposalPreviewOpen] = useState(false)
-  const [daiNamPreviewOpen, setDaiNamPreviewOpen] = useState(false)
   const [selectedHobbyImage, setSelectedHobbyImage] = useState<(typeof HOBBIES)[number] | null>(null)
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [projectImageIndex, setProjectImageIndex] = useState(0)
@@ -441,22 +440,13 @@ export default function App() {
             <p className="font-sans text-[#8A8A7A] leading-loose">
               Với tinh thần chủ động và khả năng học hỏi nhanh, tôi luôn sẵn sàng thử sức ở những vai trò mới, không ngừng hoàn thiện kỹ năng và tìm ra cách để mỗi nội dung mình tạo ra có thể tiếp cận đúng người.
             </p>
-            <button
-              type="button"
-              onClick={() => setDaiNamPreviewOpen(true)}
-              className="group block w-full text-left p-5 border border-[rgba(232,50,26,0.42)] bg-[rgba(232,50,26,0.06)] hover:bg-[rgba(232,50,26,0.10)] hover:border-[#E8321A] focus:outline-none focus:border-[#E8321A] transition-colors duration-200"
-            >
-              <div className="flex items-center justify-between gap-4 mb-2">
-                <div className="text-[10px] font-sans tracking-[0.15em] uppercase text-[#E8321A]">Học vấn</div>
-                <span className="text-[10px] font-sans tracking-[0.14em] uppercase text-[#8A8A7A] group-hover:text-[#E8321A] transition-colors duration-200">
-                  Xem ảnh →
-                </span>
-              </div>
+            <div className="block w-full p-5 border border-[rgba(232,50,26,0.42)] bg-[rgba(232,50,26,0.06)]">
+              <div className="text-[10px] font-sans tracking-[0.15em] uppercase text-[#E8321A] mb-2">Học vấn</div>
               <h3 className="font-display text-2xl font-bold text-[#F0EBE0]">Đại học Đại Nam</h3>
               <p className="font-sans text-sm text-[#8A8A7A] leading-relaxed mt-2">
                 Sinh viên ngành Truyền thông Đa phương tiện, phát triển bài viết và sản phẩm truyền thông đa nền tảng.
               </p>
-            </button>
+            </div>
           </div>
         </div>
       </section>
@@ -554,9 +544,6 @@ export default function App() {
                         <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#E8321A]" />
                         <div className="min-w-0">
                           <span className="font-sans text-sm text-[#F0EBE0]">{item.name}</span>
-                          {item.details && (
-                            <p className="font-sans text-xs text-[#8A8A7A] mt-1">{item.details.join(' · ')}</p>
-                          )}
                         </div>
                       </li>
                     ))}
@@ -700,43 +687,6 @@ export default function App() {
               src={CV_URL}
               className="flex-1 w-full bg-[#F0EBE0]"
             />
-          </div>
-        </div>
-      )}
-
-      {daiNamPreviewOpen && (
-        <div
-          className="cv-preview-modal fixed inset-0 z-[80] bg-[#0D0D0D]/85 backdrop-blur-sm px-4 py-6 flex items-center justify-center"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Preview Đại học Đại Nam"
-          onClick={() => setDaiNamPreviewOpen(false)}
-        >
-          <div
-            className="w-full max-w-5xl h-[86vh] border border-[rgba(240,235,224,0.14)] bg-[#101416] shadow-2xl flex flex-col"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 border-b border-[rgba(240,235,224,0.10)]">
-              <div>
-                <div className="text-[10px] font-sans tracking-[0.16em] uppercase text-[#E8321A]">Preview ảnh</div>
-                <h2 className="font-display text-xl font-bold text-[#F0EBE0]">Đại học Đại Nam</h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setDaiNamPreviewOpen(false)}
-                className="w-10 h-10 border border-[rgba(240,235,224,0.16)] text-[#F0EBE0] font-sans text-xl leading-none hover:border-[rgba(240,235,224,0.45)] transition-colors duration-200"
-                aria-label="Đóng preview Đại học Đại Nam"
-              >
-                ×
-              </button>
-            </div>
-            <div className="flex-1 min-h-0 bg-[#0D0D0D] p-4 sm:p-6 flex items-center justify-center">
-              <img
-                src={DAI_NAM_IMAGE_URL}
-                alt="Hoàng Gia Hưng tại sự kiện Đại học Đại Nam"
-                className="max-w-full max-h-full object-contain"
-              />
-            </div>
           </div>
         </div>
       )}
