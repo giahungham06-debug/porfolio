@@ -957,7 +957,7 @@ function ProjectCard({ project: p, index, onOpen }: { project: Project; index: n
       </div>
 
       {/* Content */}
-      <div className="p-5 h-[250px] flex flex-col">
+      <div className="p-5 min-h-[250px] flex flex-col">
         <div className="text-[10px] font-sans tracking-[0.14em] uppercase text-[#E8321A] mb-2">{p.category}</div>
         <h3 className="font-display text-lg font-bold text-[#F0EBE0] leading-snug mb-3 min-h-[56px] line-clamp-2">{p.title}</h3>
         <p className="font-sans text-[#8A8A7A] text-sm leading-6 mb-4 line-clamp-2 min-h-[48px]">{p.desc}</p>
