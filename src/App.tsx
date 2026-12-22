@@ -165,51 +165,51 @@ const SKILLS = [
   {
     group: 'Content & Media',
     items: [
-      { name: 'Content Creation', level: 92 },
-      { name: 'Social Media', level: 90 },
-      { name: 'Multimedia Storytelling', level: 88 },
+      { name: 'Content Creation' },
+      { name: 'Social Media' },
+      { name: 'Multimedia Storytelling' },
     ],
   },
   {
     group: 'Events & Production',
     items: [
-      { name: 'Event Logistics', level: 88 },
-      { name: 'Stage Coordination', level: 84 },
-      { name: 'Production Planning', level: 88 },
-      { name: 'Guest Support', level: 82 },
+      { name: 'Event Logistics' },
+      { name: 'Stage Coordination' },
+      { name: 'Production Planning' },
+      { name: 'Guest Support' },
     ],
   },
   {
     group: 'Digital & Strategy',
     items: [
-      { name: 'Campaign Planning', level: 82 },
-      { name: 'Audience Growth', level: 78 },
-      { name: 'Social Strategy', level: 82 },
+      { name: 'Campaign Planning' },
+      { name: 'Audience Growth' },
+      { name: 'Social Strategy' },
     ],
   },
   {
     group: 'Tools',
     items: [
-      { name: 'Adobe Premiere Pro', level: 88 },
-      { name: 'Canva', level: 92 },
+      { name: 'Adobe Premiere Pro' },
+      { name: 'Canva' },
       {
-        name: 'AI (ChatGPT, Claude, Gemini, Visual Code, ...)',
-        shortName: 'AI Tools',
-        helper: 'ChatGPT, Claude, Gemini, Visual Code',
-        level: 90,
-        details: [
-          { name: 'ChatGPT', level: 98 },
-          { name: 'Claude', level: 94 },
-          { name: 'Gemini', level: 88 },
-          { name: 'Visual Code', level: 80 },
-        ],
+        name: 'AI Tools',
+        details: ['ChatGPT', 'Claude', 'Gemini', 'Visual Code'],
       },
-      { name: 'CapCut', level: 84 },
+      { name: 'CapCut' },
     ],
   },
 ]
 
-const CERTIFICATES = [
+type Certificate = {
+  title: string
+  status: string
+  desc: string
+  note?: string
+  url?: string
+}
+
+const CERTIFICATES: Certificate[] = [
   {
     title: 'Graphic Design Certificate (CUWC)',
     status: 'Đã hoàn thành',
@@ -219,6 +219,7 @@ const CERTIFICATES = [
     title: 'MOS – Microsoft Office Specialist',
     status: 'Đã hoàn thành',
     desc: 'Chứng chỉ kỹ năng tin học văn phòng, hỗ trợ xử lý tài liệu, bảng tính và trình bày nội dung.',
+    url: 'https://drive.google.com/drive/folders/13sDoPSNZhbwU0GP-eWhhxQYn15SViUZy?usp=drive_link',
   },
   {
     title: 'IELTS',
@@ -271,7 +272,6 @@ export default function App() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null)
   const [projectImageIndex, setProjectImageIndex] = useState(0)
   const [selectedCertificate, setSelectedCertificate] = useState<(typeof CERTIFICATES)[number] | null>(null)
-  const [selectedSkill, setSelectedSkill] = useState<(typeof SKILLS)[number]['items'][number] | null>(null)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40)
@@ -548,35 +548,19 @@ export default function App() {
                   <div>
                     <h3 className="font-display text-xl font-bold text-[#F0EBE0]">{g.group}</h3>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {g.items.map(item => {
-                      const isFeaturedTool = g.group === 'Tools' && ((item.shortName ?? item.name) === 'AI Tools' || item.name === 'CapCut')
-
-                      return (
-                        <button
-                          key={item.name}
-                          type="button"
-                          onClick={() => item.details && setSelectedSkill(item)}
-                          className={`group border text-left transition-colors duration-200 flex flex-col ${isFeaturedTool ? 'min-h-[88px] p-2 sm:min-h-[128px] sm:p-3' : 'min-h-[64px] p-2 sm:min-h-[96px] sm:p-3'} ${item.details ? 'cursor-pointer border-[rgba(232,50,26,0.42)] bg-[rgba(232,50,26,0.06)] hover:bg-[rgba(232,50,26,0.10)] hover:border-[#E8321A] focus:outline-none focus:border-[#E8321A]' : 'cursor-default border-[rgba(240,235,224,0.10)] hover:border-[rgba(240,235,224,0.22)]'}`}
-                        >
-                          <div className="mb-1 sm:mb-2">
-                            <div className="min-w-0">
-                              <span className={`block font-sans text-[#F0EBE0] ${isFeaturedTool ? 'text-base font-medium' : 'text-sm'}`}>{item.shortName ?? item.name}</span>
-                              <p className={`font-sans text-xs text-[#8A8A7A] leading-relaxed mt-1 ${item.helper ? '' : 'hidden sm:block invisible'}`}>
-                                {item.helper ?? 'Placeholder'}
-                              </p>
-                            </div>
-                          </div>
-                          <div className="h-[2px] bg-[rgba(240,235,224,0.12)] sm:h-px">
-                            <div className="h-[2px] bg-[#E8321A] transition-all duration-500 sm:h-px" style={{ width: `${item.level}%` }} />
-                          </div>
-                          <div className={`font-sans text-[10px] tracking-[0.14em] uppercase transition-colors duration-200 mt-auto pt-1 sm:pt-2 ${item.details ? 'text-[#8A8A7A] group-hover:text-[#E8321A]' : 'hidden sm:block invisible'}`}>
-                            Mở chi tiết →
-                          </div>
-                        </button>
-                      )
-                    })}
-                  </div>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                    {g.items.map(item => (
+                      <li key={item.name} className="flex items-start gap-2 py-1">
+                        <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#E8321A]" />
+                        <div className="min-w-0">
+                          <span className="font-sans text-sm text-[#F0EBE0]">{item.name}</span>
+                          {item.details && (
+                            <p className="font-sans text-xs text-[#8A8A7A] mt-1">{item.details.join(' · ')}</p>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               ))}
             </div>
@@ -986,51 +970,16 @@ export default function App() {
               <ProjectDetail label="Trạng thái" value={selectedCertificate.status} />
               {selectedCertificate.note && <ProjectDetail label="Mục tiêu" value={selectedCertificate.note} />}
               <ProjectDetail label="Mô tả" value={selectedCertificate.desc} />
-            </div>
-          </div>
-        </div>
-      )}
-
-      {selectedSkill?.details && (
-        <div
-          className="cv-preview-modal fixed inset-0 z-[80] bg-[#0D0D0D]/85 backdrop-blur-sm px-4 py-6 flex items-center justify-center"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`Chi tiết kỹ năng ${selectedSkill.name}`}
-          onClick={() => setSelectedSkill(null)}
-        >
-          <div
-            className="w-full max-w-xl border border-[rgba(240,235,224,0.14)] bg-[#101416] shadow-2xl"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 p-6 border-b border-[rgba(240,235,224,0.10)]">
-              <div>
-                <div className="text-[10px] font-sans tracking-[0.16em] uppercase text-[#E8321A] mb-2">Chi tiết kỹ năng</div>
-                <h2 className="font-display text-3xl font-bold text-[#F0EBE0] leading-tight">AI Tools</h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => setSelectedSkill(null)}
-                className="w-10 h-10 border border-[rgba(240,235,224,0.16)] text-[#F0EBE0] font-sans text-xl leading-none hover:border-[rgba(240,235,224,0.45)] transition-colors duration-200 flex-shrink-0"
-                aria-label="Đóng chi tiết kỹ năng"
-              >
-                ×
-              </button>
-            </div>
-            <div className="p-6 space-y-4">
-              {selectedSkill.details.map(tool => (
-                <div key={tool.name} className="border border-[rgba(240,235,224,0.10)] p-4">
-                  <div className="flex items-center justify-between gap-4 mb-3">
-                    <h3 className="font-display text-xl font-bold text-[#F0EBE0]">{tool.name}</h3>
-                    <span className="font-sans text-xs text-[#E8321A] tracking-wide border border-[rgba(232,50,26,0.3)] px-2 py-0.5">
-                      {tool.level}%
-                    </span>
-                  </div>
-                  <div className="h-px bg-[rgba(240,235,224,0.12)]">
-                    <div className="h-px bg-[#E8321A]" style={{ width: `${tool.level}%` }} />
-                  </div>
-                </div>
-              ))}
+              {selectedCertificate.url && (
+                <a
+                  href={selectedCertificate.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-[rgba(232,50,26,0.45)] px-4 py-2 font-sans text-sm text-[#F0EBE0] hover:border-[#E8321A] hover:text-[#E8321A] transition-colors duration-200"
+                >
+                  Mở link chứng chỉ MOS →
+                </a>
+              )}
             </div>
           </div>
         </div>
