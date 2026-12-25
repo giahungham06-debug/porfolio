@@ -9,7 +9,7 @@ const NAV_LINKS = [
   { label: 'Liên hệ', href: '#contact' },
 ]
 
-const CV_URL = '/hoang-gia-hung-cv.pdf'
+const CV_URL = '/hoang-gia-hung-cv.pdf?v=202612251400'
 const THANH_NIEN_PROPOSAL_URL = '/proposal-thanh-nien.pdf'
 
 type Project = {
@@ -636,25 +636,25 @@ export default function App() {
 
       {cvPreviewOpen && (
         <div
-          className="cv-preview-modal fixed inset-0 z-[80] bg-[#0D0D0D]/85 backdrop-blur-sm px-4 py-6 flex items-center justify-center"
+          className="cv-preview-modal fixed inset-0 z-[80] bg-[#0D0D0D]/85 backdrop-blur-sm px-2 sm:px-4 py-2 sm:py-6 flex items-center justify-center"
           role="dialog"
           aria-modal="true"
           aria-label="Preview CV"
           onClick={() => setCvPreviewOpen(false)}
         >
           <div
-            className="w-full max-w-5xl h-[86vh] border border-[rgba(240,235,224,0.14)] bg-[#101416] shadow-2xl flex flex-col"
+            className="w-full max-w-5xl h-[92dvh] sm:h-[86vh] border border-[rgba(240,235,224,0.14)] bg-[#101416] shadow-2xl flex flex-col"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 border-b border-[rgba(240,235,224,0.10)]">
+            <div className="flex items-center justify-between gap-2 px-3 sm:px-6 py-3 sm:py-4 border-b border-[rgba(240,235,224,0.10)]">
               <div>
                 <div className="text-[10px] font-sans tracking-[0.16em] uppercase text-[#E8321A]">Preview CV</div>
-                <h2 className="font-display text-xl font-bold text-[#F0EBE0]">Hoàng Gia Hưng CV</h2>
+                <h2 className="font-display text-lg sm:text-xl font-bold text-[#F0EBE0]">Hoàng Gia Hưng CV</h2>
               </div>
               <div className="flex items-center gap-2">
                 <a
                   href={CV_URL}
-                  download="Hoang_Gia_Hung_CV.pdf"
+                  download="CV_Account_Hoang_Gia_Hung.pdf"
                   className="px-4 py-2 bg-[#E8321A] text-[#F0EBE0] font-sans font-medium text-sm hover:bg-[#cc2a15] transition-colors duration-200"
                 >
                   Tải xuống
@@ -670,9 +670,10 @@ export default function App() {
               </div>
             </div>
             <iframe
+              key={CV_URL}
               title="Hoàng Gia Hưng CV"
-              src={CV_URL}
-              className="flex-1 w-full bg-[#F0EBE0]"
+              src={`${CV_URL}#toolbar=1&view=FitH`}
+              className="flex-1 w-full min-h-0 bg-[#F0EBE0]"
             />
           </div>
         </div>
